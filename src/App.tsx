@@ -495,9 +495,9 @@ export default function App() {
       return;
     }
     playBeep();
-    const reqLevel = parseInt(recipeReqLevelInput) || 1;
-    const cost = parseFloat(recipeCostInput) || 10;
-    const price = parseFloat(recipePriceInput) || 20;
+    const reqLevel = parseInt(recipeReqLevelInput) >= 1 ? parseInt(recipeReqLevelInput) : 1;
+    const cost = isNaN(parseFloat(recipeCostInput)) ? 0 : Math.max(0, parseFloat(recipeCostInput));
+    const price = isNaN(parseFloat(recipePriceInput)) ? 0 : Math.max(0, parseFloat(recipePriceInput));
 
     if (editingRecipe) {
       setState(prev => ({
@@ -778,10 +778,10 @@ export default function App() {
       netProfitDelta = -amount; // Operating expense reduces net profit
     } else if (quickType === 'purchase') {
       amountChapas = -amount; // Cash decreases
-      netProfitDelta = 0; // Purchasing raw materials/inventory is asset exchange
+      netProfitDelta = -amount; // Purchase of supplies reduces net profit
     } else if (quickType === 'withdrawal') {
       amountChapas = -amount; // Cash decreases
-      netProfitDelta = 0; // Personal withdrawal does not reduce business net profit (owner draw)
+      netProfitDelta = 0; // Personal withdrawal only affects available cash (owner draw)
     }
 
     const newCash = state.cash + amountChapas;
@@ -819,7 +819,7 @@ export default function App() {
 
     if (tx.type === 'sale') {
       netDelta = -tx.amountChapas;
-    } else if (tx.type === 'expense') {
+    } else if (tx.type === 'expense' || tx.type === 'purchase') {
       netDelta = -tx.amountChapas;
     } else if (tx.type === 'event') {
       netDelta = -tx.amountChapas;
