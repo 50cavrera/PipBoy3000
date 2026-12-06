@@ -1,0 +1,6 @@
+{
+  "name": "Pip-Boy 3000 RobCo Gastronómica",
+  "description": "Terminal portátil de gestión de recursos y rol para moradores emprendedores en el Yermo de Argentina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

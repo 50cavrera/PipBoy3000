@@ -1,0 +1,27 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Pip-Boy 3000",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "PipBoy3000",
+  "start_url": "/",
+  "theme_color": "#03a610",
+  "icons": [
+    {
+      "src": "https://www.google.com/favicon.ico",
+      "type": "image/x-icon",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "PipBoy3000MK",
+  "description": "Pip-Boy 3000 MK IV - AEY Elaboraciones."
+}
