@@ -1350,7 +1350,7 @@ export default function App() {
                 {state.recipes.map(recipe => {
                   const canUnlock = level >= recipe.requiredLevel;
                   const netMargin = recipe.sellPriceChapas - recipe.costChapas;
-                  const marginPercent = Math.round((netMargin / recipe.costChapas) * 100);
+                  const marginPercent = recipe.costChapas > 0 ? Math.round((netMargin / recipe.costChapas) * 100) : 100;
 
                   return (
                     <div key={recipe.id} className={`p-3 border ${canUnlock ? t.border : 'border-dashed opacity-50'} bg-black/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3`}>
